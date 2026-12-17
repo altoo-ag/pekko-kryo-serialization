@@ -2,6 +2,13 @@ pekko-kryo-serialization - migration guide
 =========================================
 
 
+Migration to 1.6.0
+------------------
+* Kryo upgraded 5.6.2 -> 5.7.1 (via scala-kryo-serialization 1.6.0). The wire format stays compatible within the Kryo major version, but roll all remoting nodes together to be safe.
+* New `max-decompressed-size` setting (default 16 MB) guards `lz4`/`deflate` decompression against oversized/hostile payloads. It is inherited automatically; raise it (or set `infinite`) only if compressed messages may decompress beyond 16 MB.
+* Kryo 5.7 serializers for `Collections.unmodifiable*` / `Collections.synchronized*` wrappers are registered out of the box for the `default`, `incremental` and `automatic` id-strategies. With `id-strategy = "explicit"` register them in a custom initializer's `postInit` via `UnmodifiableCollectionSerializers.register(kryo)` / `SynchronizedCollectionSerializers.register(kryo)`.
+* `infinite` (or `inf`) is now accepted for `max-buffer-size` / `max-decompressed-size` to express "no limit".
+
 Migration to 1.5.0
 ------------------
 * Support for Scala 2.12 and JDK 11 has been dropped.
