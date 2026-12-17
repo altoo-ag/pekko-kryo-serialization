@@ -16,7 +16,7 @@ val pekkoVersion =
   System.getProperty("pekko.build.version", defaultPekkoVersion) match {
     case "default" => defaultPekkoVersion
     case "latestV1" => "1.6.0"
-    case "latestV2" => "2.0.0-M3"
+    case "latestV2" => "2.0.0"
     case x         => x
   }
 
@@ -56,6 +56,7 @@ lazy val akkaCompat: Project = Project("pekko-kryo-serialization-akka-compat", f
 lazy val coreDeps = Seq(
   "io.altoo" %% "scala-kryo-serialization" % scalaKryoVersion,
   "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-stream" % pekkoVersion % Test,
   "commons-io" % "commons-io" % "2.21.0" % Test)
 
 lazy val typedDeps = Seq(
