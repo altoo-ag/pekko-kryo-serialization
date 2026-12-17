@@ -80,9 +80,11 @@ class CryptoCustomKeySerializationTest extends AbstractPekkoTest(ConfigFactory.p
     val deserialized = deserialize[Array[HashMap[String, Any]]](decrypted)
     atm shouldBe deserialized
 
-    val bb = ByteBuffer.allocate(serialized.length)
-    encryptedSerialization.findSerializerFor(atm).asInstanceOf[ByteBufferSerializer].toBinary(atm, bb)
-    val bufferDeserialized = deserialize[Array[HashMap[String, Any]]](decrypted)
+    val bb = ByteBuffer.allocate(serialized.length * 2)
+    val bufferSerializer = encryptedSerialization.findSerializerFor(atm).asInstanceOf[ByteBufferSerializer]
+    bufferSerializer.toBinary(atm, bb)
+    bb.flip()
+    val bufferDeserialized = bufferSerializer.fromBinary(bb, atm.getClass.getName)
     atm shouldBe bufferDeserialized
   }
 
