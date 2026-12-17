@@ -21,7 +21,6 @@ object AkkaCompatSerializerTest {
       |    serialization-bindings {
       |      "org.apache.pekko.actor.ActorRef" = kryo
       |      "akka.actor.ActorRef" = kryo
-      |      "akka.actor.ActorRef" = kryo
       |      "io.altoo.testing.SampleMessage" = kryo
       |    }
       |  }
