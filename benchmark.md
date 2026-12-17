@@ -1,6 +1,25 @@
 This is just a small benchmark to test performance between versions.
 Entirely single-threaded. To test real performance, you should test your own system with the specific messages/setup you use.
 
+# 1.6.0 - 2026.12.17
+    io.altoo.serialization.kryo.pekko.performance.KryoSerializationBenchmark with 5s
+    Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz
+    Java 25.0.5.1
+    Scala 3.3.9
+
+    === Benchmark Summary ===
+    Serializer           MessageType                    Throughput(ops/sec) 
+    java                 SmallMessage                                333'476
+    java                 CollectionsMessage                            1'184
+    java                 NestedMessage                                 1'392
+    java                 LargeMessageByte[]                           93'949
+    java                 LargeMessageByteString                       80'693
+    kryo                 SmallMessage                              1'349'953
+    kryo                 CollectionsMessage                            2'909
+    kryo                 NestedMessage                                 2'076
+    kryo                 LargeMessageByte[]                          164'444
+    kryo                 LargeMessageByteString                      168'505
+
 # 1.5.0 - 2026.03.26
     io.altoo.serialization.kryo.pekko.performance.KryoSerializationBenchmark with 5s
     Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz
