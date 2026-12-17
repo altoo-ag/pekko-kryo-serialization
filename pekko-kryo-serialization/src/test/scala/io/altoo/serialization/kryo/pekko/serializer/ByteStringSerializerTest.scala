@@ -1,5 +1,8 @@
 package io.altoo.serialization.kryo.pekko.serializer
 
+import com.esotericsoftware.kryo.kryo5.Kryo
+import com.esotericsoftware.kryo.kryo5.KryoException
+import com.esotericsoftware.kryo.kryo5.io.{Input, Output}
 import com.typesafe.config.ConfigFactory
 import io.altoo.serialization.kryo.pekko.PekkoKryoSerializer
 import io.altoo.serialization.kryo.pekko.testkit.AbstractPekkoTest
@@ -66,5 +69,18 @@ class ByteStringSerializerTest extends AbstractPekkoTest(ConfigFactory.parseStri
     val deserialized = serialization.deserialize(serialized.get, classOf[CompactByteString])
     deserialized.isSuccess shouldBe true
     deserialized.get shouldBe value
+  }
+
+  it should "reject a ByteString with an oversized declared length" in {
+    // Kryo 5.7 validates declared sizes before allocating; a hostile length header must be
+    // rejected rather than triggering a huge allocation.
+    val output = new Output(64)
+    output.writeInt(Int.MaxValue, true)
+    output.writeBytes(Array.fill(8)(0.toByte))
+    val input = new Input(output.toBytes)
+
+    an[KryoException] should be thrownBy {
+      new ByteStringSerializer().read(new Kryo(), input, classOf[ByteString])
+    }
   }
 }
