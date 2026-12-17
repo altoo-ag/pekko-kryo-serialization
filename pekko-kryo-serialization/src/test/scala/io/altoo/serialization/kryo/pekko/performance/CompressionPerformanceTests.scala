@@ -508,7 +508,7 @@ object CompressionPerformanceTests {
         val serialized = serialization.serialize(orig)
         assert(serialized.isSuccess)
 
-        val deserialized = serialization.deserialize(serialized.get, classOf[Array[scala.collection.mutable.BitSet]])
+        val deserialized = serialization.deserialize(serialized.get, classOf[Array[Vector[Int]]])
         assert(deserialized.isSuccess)
 
         val bytes = serialized.get
