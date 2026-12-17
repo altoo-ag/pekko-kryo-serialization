@@ -4,7 +4,7 @@ import sbtrelease.ReleasePlugin.autoImport.ReleaseTransformations._
 // Basics
 
 // note: keep in sync to pekko https://github.com/apache/pekko/blob/main/project/Dependencies.scala
-val mainScalaVersion = "3.3.8"
+val mainScalaVersion = "3.3.9"
 val secondaryScalaVersions = Seq("2.13.18")
 
 val scalaKryoVersion = "1.5.3"
@@ -15,7 +15,7 @@ val defaultPekkoVersion = "1.1.5"
 val pekkoVersion =
   System.getProperty("pekko.build.version", defaultPekkoVersion) match {
     case "default" => defaultPekkoVersion
-    case "latestV1" => "1.6.0"
+    case "latestV1" => "1.7.1"
     case "latestV2" => "2.0.0"
     case x         => x
   }
