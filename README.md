@@ -43,6 +43,7 @@ These are the latest versions and their compatibility, requirements and testing 
 
 | Version | Compatibility           | Kryo used | Available Scala Versions | Tested with                                                                        |
 |---------|-------------------------|-----------|--------------------------|------------------------------------------------------------------------------------|
+| v1.6.x  | Pekko-1.x,2.x JDK >= 17 | 5.7.1     | 2.13, 3.3                | JDK: OpenJdk17,21,25,26; Scala: 2.13.18,3.3.9; Pekko: 1.1.5,1.7.1,2.0.0            |
 | v1.5.x  | Pekko-1.x,2.x JDK >= 17 | 5.6.2     | 2.13, 3.3                | JDK: OpenJdk17,21,25; Scala: 2.13.18,3.3.8; Pekko: 1.1.5,1.6.0,2.0.0-M3            |
 | v1.4.x  | Pekko-1.x,2.x JDK >= 11 | 5.6.2     | 2.12, 2.13, 3.1          | JDK: OpenJdk11,17,21,25; Scala: 2.12.21,2.13.18,3.3.7; Pekko: 1.1.5,1.4.0,2.0.0-M1 |
 | v1.3.x  | Pekko-1.x JDK >= 11     | 5.6.2     | 2.12, 2.13, 3.1          | JDK: OpenJdk11,17,21; Scala: 2.12.20,2.13.16,3.3.5; Pekko: 1.1.3                   |
