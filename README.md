@@ -215,6 +215,38 @@ And register the custom initializer in your `application.conf` by overriding
 
 To configure the field serializer a serializer factory can be used as described here: https://github.com/EsotericSoftware/kryo#serializer-factories
 
+How to serialize pekko-stream stream refs
+-----------------------------------------
+
+Sender and receiver sides of pekko-stream [stream refs](https://pekko.apache.org/docs/pekko/current/stream/stream-refs.html)
+(`SourceRef`/`SinkRef`) can be sent to remote nodes like other messages.
+Pekko 2.0 added a `materialized` `AtomicBoolean` field to their internal impl classes, which kryo cannot
+serialize out of the box.
+
+The provided `io.altoo.serialization.kryo.pekko.serializer.StreamRefSerializer` serializes only
+the underlying partner `ActorRef` and restores the ref via its constructor, which re-initializes
+the one-time materialization flag to a fresh, usable state on the receiving side and
+avoids serializing runtime state that is meaningless across nodes.
+
+The `DefaultKryoInitializer` provides the opt-in `initPekkoStreamSerializer` helper that registers the
+serializer and can be called from `postInit` (it is not enabled by default so
+that users not using pekko-stream are not affected):
+
+```scala
+class StreamRefsKryoInitializer extends DefaultKryoInitializer {
+  override def postInit(kryo: ScalaKryo): Unit = {
+    super.postInit(kryo)
+    initPekkoStreamSerializer(kryo)
+  }
+}
+```
+
+And register the initializer in your `application.conf`
+
+    pekko-kryo-serialization.kryo-initializer = "com.example.StreamRefsKryoInitializer"
+
+Both sender and receiver must use the same setup, as with all serializer configurations.
+
 How to configure and customize encryption
 -----------------------------------------
 

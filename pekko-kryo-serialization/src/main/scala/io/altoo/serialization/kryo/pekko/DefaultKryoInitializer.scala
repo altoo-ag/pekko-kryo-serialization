@@ -44,4 +44,18 @@ class DefaultKryoInitializer extends io.altoo.serialization.kryo.scala.DefaultKr
     kryo.addDefaultSerializer(classOf[org.apache.pekko.util.ByteString], classOf[ByteStringSerializer])
     kryo.addDefaultSerializer(classOf[ActorRef], new ActorRefSerializer(system))
   }
+
+  /**
+   * Registers `StreamRefSerializer` for the pekko-stream stream ref classes (`SinkRefImpl`/`SourceRefImpl`).
+   *
+   * Call it from `postInit` - it is not invoked by `init` to not affect users that do not use pekko-stream.
+   */
+  protected def initPekkoStreamSerializer(kryo: ScalaKryo): Unit = {
+    val refSerializer = new ActorRefSerializer(system)
+    // impl classes are private[stream] - resolvable reflectively only
+    for (fqcn <- Seq("org.apache.pekko.stream.impl.streamref.SinkRefImpl", "org.apache.pekko.stream.impl.streamref.SourceRefImpl")) {
+      val cls = system.dynamicAccess.getClassFor[AnyRef](fqcn).get
+      kryo.addDefaultSerializer(cls, new StreamRefSerializer(cls, refSerializer))
+    }
+  }
 }
