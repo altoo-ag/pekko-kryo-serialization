@@ -8,6 +8,7 @@ Migration to 1.6.0
 * New `max-decompressed-size` setting (default 16 MB) guards `lz4`/`deflate` decompression against oversized/hostile payloads. It is inherited automatically; raise it (or set `infinite`) only if compressed messages may decompress beyond 16 MB.
 * Kryo 5.7 serializers for `Collections.unmodifiable*` / `Collections.synchronized*` wrappers are registered out of the box for the `default`, `incremental` and `automatic` id-strategies. With `id-strategy = "explicit"` register them in a custom initializer's `postInit` via `UnmodifiableCollectionSerializers.register(kryo)` / `SynchronizedCollectionSerializers.register(kryo)`.
 * `infinite` (or `inf`) is now accepted for `max-buffer-size` / `max-decompressed-size` to express "no limit".
+* Pekko 2 added a one-time `materialized` flag to pekko-stream stream ref impl classes, which kryo cannot serialize out of the box. If you send `SourceRef`/`SinkRef` to remote nodes, register `StreamRefSerializer` by calling `initPekkoStreamSerializer(kryo)` from `postInit` in a custom initializer - see the "How to serialize pekko-stream stream refs" section in the README.
 
 Migration to 1.5.0
 ------------------
